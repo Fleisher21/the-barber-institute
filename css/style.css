@@ -1,0 +1,781 @@
+/* =========================================
+   VARIABLES Y CONFIGURACIÓN INICIAL
+   ========================================= */
+:root {
+    --primary-yellow: #eab308;
+    --dark-bg: #1a1a1a;
+    --text-white: #ffffff;
+    --text-black: #000000;
+    --light-gray: #f4f4f4;
+    --card-gray: #e5e5e5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--text-white);
+    color: var(--text-black);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   NAVEGACIÓN (HEADER)
+   ========================================= */
+header {
+    background-color: var(--dark-bg);
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    height: 50px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-white);
+    font-weight: bold;
+    font-size: 0.85rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary-yellow);
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn-nav-login {
+    color: var(--text-white);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.85rem;
+    transition: 0.3s;
+}
+
+.btn-nav-login:hover {
+    color: var(--primary-yellow);
+}
+
+.btn-nav-signup {
+    background-color: var(--primary-yellow);
+    color: black;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.85rem;
+    transition: 0.3s;
+}
+
+/* =========================================
+   HERO SECTION (HOME)
+   ========================================= */
+.hero {
+    width: 100%;
+    height: 90vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../img/image 3.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: var(--primary-yellow);
+}
+
+.btn-yellow {
+    background-color: var(--primary-yellow);
+    color: black;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    display: inline-block;
+    border: none;
+}
+
+/* =========================================
+   INFO SECTION (MÁQUINA Y HORARIOS)
+   ========================================= */
+.info-section {
+    position: relative;
+    padding: 120px 5% 80px 5%;
+    background-color: white;
+    min-height: 700px;
+    display: flex;
+    justify-content: center;
+    overflow: visible;
+}
+
+.machine-decor {
+    position: absolute;
+    left: 0;
+    top: 55%;
+    transform: translateY(-50%);
+    height: 650px !important;
+    width: auto;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.info-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    padding-left: 280px;
+}
+
+.tradition-text {
+    flex: 1;
+    max-width: 480px;
+    padding-top: 40px;
+}
+
+.tradition-text h2 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    margin-bottom: 25px;
+}
+
+.open-hours-card {
+    background-color: var(--primary-yellow);
+    padding: 40px;
+    width: 360px;
+    margin-top: -190px;
+    box-shadow: 10px 10px 0px rgba(0,0,0,0.1);
+    z-index: 20;
+}
+
+.day-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-weight: bold;
+    border-left: 3px solid black;
+    padding-left: 15px;
+}
+
+/* =========================================
+   SERVICIOS (FILA FLEXIBLE)
+   ========================================= */
+.services-detail-section {
+    padding: 80px 10%;
+    background-color: white;
+}
+
+.services-container-flex {
+    display: flex;
+    align-items: stretch;
+    gap: 60px;
+}
+
+.services-image {
+    flex: 1.2;
+}
+
+.services-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 15px 15px 0px var(--primary-yellow);
+}
+
+.services-text-content h3 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.services-list {
+    list-style: none;
+}
+
+.services-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 20px;
+}
+
+.services-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+.btn-details {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 40px;
+    border: 1px solid #000;
+    border-radius: 30px;
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+}
+
+/* =========================================
+   PRODUCTOS (CATÁLOGO)
+   ========================================= */
+.main-title {
+    padding: 40px 10% 20px 10%;
+    font-size: 1.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.products-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.product-row, .product-row-reverse {
+    display: flex;
+    background: #f4f4f4;
+    align-items: center;
+}
+
+.product-row-reverse { flex-direction: row-reverse; }
+
+.product-image { flex: 1.2; }
+.product-image img { width: 100%; display: block; }
+
+.product-info-box {
+    flex: 1;
+    padding: 60px;
+}
+
+.product-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.product-item {
+    padding: 60px;
+    background: #fff;
+    border: 1px solid #eee;
+}
+
+.btn-see-all-box {
+    background-color: var(--primary-yellow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.btn-see-all-box a {
+    text-decoration: none;
+    color: black;
+    font-weight: 900;
+    font-size: 1.5rem;
+}
+
+/* =========================================
+   UBICACIÓN
+   ========================================= */
+.location-wrapper {
+    position: relative;
+    height: 500px;
+}
+
+.location-section .contact-info-card {
+    position: absolute;
+    top: 50px;
+    left: 8%;
+    background-color: var(--primary-yellow);
+    padding: 35px;
+    width: 280px;
+    z-index: 10;
+    box-shadow: 10px 10px 0px rgba(0,0,0,0.1);
+}
+
+.map-responsive { height: 100%; width: 100%; }
+.map-responsive iframe { width: 100%; height: 100%; border: none; }
+
+/* =========================================
+   PÁGINA ABOUT US (MODIFICADA)
+   ========================================= */
+.about-hero {
+    height: 450px;
+    /* Cambio a fondo2.jpg con filtro oscuro */
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../img/fondo2.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 15%;
+}
+
+.about-hero-content p {
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.about-hero-content span {
+    color: var(--primary-yellow);
+}
+
+.team-section-page {
+    padding: 80px 10%;
+    background-color: #fff;
+}
+
+.team-main-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 50px;
+}
+
+.team-grid-page {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+.team-card {
+    background-color: var(--light-gray);
+    text-align: center;
+    border-bottom: 4px solid var(--primary-yellow);
+}
+
+.team-img-wrapper {
+    background-color: var(--primary-yellow);
+    height: 380px;
+    overflow: hidden;
+}
+
+.team-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.team-info-card {
+    padding: 25px;
+}
+
+.team-info-card h3 {
+    font-weight: 900;
+    font-size: 1.3rem;
+}
+
+.social-icon img {
+    width: 30px;
+    margin-top: 10px;
+}
+
+/* =========================================
+   PÁGINAS LOGIN / SIGNUP
+   ========================================= */
+.login-body {
+    background-color: var(--dark-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.login-container { width: 100%; max-width: 400px; padding: 40px; }
+
+.login-form {
+    background-color: #252525;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+.input-group { text-align: left; margin-bottom: 20px; }
+.input-group label { display: block; color: white; margin-bottom: 5px; font-weight: bold; font-size: 0.8rem; }
+.input-group input { width: 100%; padding: 12px; background: #1a1a1a; border: 1px solid #333; color: white; border-radius: 5px; }
+
+.btn-login-submit {
+    width: 100%;
+    padding: 15px;
+    background: var(--primary-yellow);
+    border: none;
+    font-weight: 900;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+footer {
+    background-color: var(--dark-bg);
+    padding: 60px 10%;
+    text-align: center;
+    color: white;
+}
+
+.footer-logo { height: 70px; filter: brightness(0) invert(1); margin-bottom: 20px; }
+
+.footer-line {
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-yellow);
+    margin-top: 20px;
+}
+
+/* =========================================
+   RESPONSIVO
+   ========================================= */
+@media (max-width: 1100px) {
+    .info-container { padding-left: 50px; flex-direction: column; align-items: center; }
+    .open-hours-card { margin-top: 20px; }
+    .nav-links { display: none; }
+}
+
+/* =========================================
+   PÁGINA SERVICIOS
+   ========================================= */
+
+.services-hero {
+    height: 500px;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../img/fondo3.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 10%;
+}
+
+.services-hero-content h1 {
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.services-hero-content span {
+    color: var(--primary-yellow);
+    font-style: italic;
+}
+
+/* EFECTO DE SOLAPAMIENTO (OVERLAP) */
+.our-work-section {
+    padding: 100px 10%;
+    background-color: #fff;
+}
+
+.work-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    height: 450px; /* Altura base para el contenedor */
+}
+
+.work-yellow-box {
+    background-color: var(--primary-yellow);
+    width: 60%;
+    height: 350px;
+    padding: 60px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+}
+
+.work-yellow-box h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.work-yellow-box p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #1a1a1a;
+}
+
+.work-image {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 55%;
+    height: 350px;
+    z-index: 2; /* Para que esté arriba del cuadro amarillo */
+    box-shadow: 15px 15px 30px rgba(0,0,0,0.2);
+}
+
+.work-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Ajuste Responsivo */
+@media (max-width: 768px) {
+    .work-container {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+    }
+    .work-yellow-box, .work-image {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* =========================================
+   PÁGINA DE TIENDA DE PRODUCTOS
+   ========================================= */
+
+.products-page {
+    padding: 60px 10%;
+    background-color: #fff;
+    text-align: center;
+}
+
+.products-title {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 50px;
+    text-transform: capitalize;
+}
+
+.products-grid-shop {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.shop-item {
+    border-radius: 15px;
+    overflow: hidden; /* Para que el redondeado afecte a la imagen */
+    transition: transform 0.3s;
+}
+
+.shop-item:hover {
+    transform: translateY(-10px);
+}
+
+.shop-img-box {
+    height: 300px;
+    background-color: #f4f4f4;
+}
+
+.shop-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.shop-info-box {
+    background-color: var(--primary-yellow);
+    padding: 25px;
+    text-align: left;
+}
+
+.shop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.shop-header h3 {
+    font-weight: 900;
+    font-size: 1.4rem;
+}
+
+.shop-header .price {
+    font-weight: 900;
+    font-size: 1.4rem;
+}
+
+.shop-info-box p {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+/* =========================================
+   PÁGINA DE AGENDA
+   ========================================= */
+
+.agenda-body-bg {
+    background-color: #fff; /* Fondo blanco externo */
+}
+
+.agenda-container {
+    max-width: 1000px;
+    margin: 60px auto;
+    background-color: #333; /* Fondo gris oscuro del panel */
+    padding: 40px;
+    position: relative;
+    border-radius: 10px;
+}
+
+.agenda-title-badge {
+    background-color: var(--primary-yellow);
+    display: inline-block;
+    padding: 15px 60px;
+    font-weight: 900;
+    font-size: 2.5rem;
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.agenda-dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+    margin-top: 60px;
+    padding-bottom: 30px;
+    border-bottom: 2px solid #555;
+}
+
+/* Estilos Calendario */
+.calendar-card {
+    background-color: #444;
+    padding: 20px;
+    border-radius: 30px;
+    color: white;
+    text-align: center;
+}
+
+.calendar-header { margin-bottom: 20px; font-weight: bold; }
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    font-size: 0.8rem;
+}
+
+.calendar-days span:nth-child(-n+7) { font-weight: 900; color: #888; }
+
+/* Estilos Lista de Citas */
+.appointments-list h2 {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.appointment-item {
+    background-color: #555;
+    margin-bottom: 10px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    color: white;
+    justify-content: space-between;
+}
+
+.appointment-item img { width: 30px; filter: invert(1); }
+.appointment-item .name { font-weight: bold; flex-grow: 1; margin-left: 15px; }
+.appointment-item .date { font-size: 0.8rem; color: #ccc; }
+
+/* Botones de Acción */
+.agenda-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.btn-action {
+    background-color: black;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-action:hover {
+    background-color: var(--primary-yellow);
+    color: black;
+}
+
+/* Fondo oscuro que cubre toda la pantalla */
+.modal-overlay {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8); /* Oscurece el fondo */
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+/* El cuadro blanco del formulario */
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+/* Ajustes para los inputs del modal (blancos con borde gris) */
+.modal-content .input-group input {
+    background-color: white;
+    border: 1px solid #ccc;
+    color: black;
+}
